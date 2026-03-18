@@ -1,0 +1,2 @@
+corridorkey @ git+https://github.com/nikopueringer/CorridorKey.git --no-deps
+huggingface-hub
