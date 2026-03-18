@@ -89,7 +89,17 @@ class LoadCorridorKeyModel:
     DESCRIPTION = "Load the CorridorKey GreenFormer neural network model for greenscreen keying."
 
     def load_model(self, precision="auto", use_refiner=True, mixed_precision=True):
-        from CorridorKeyModule import CorridorKeyEngine
+        try:
+            from CorridorKeyModule import CorridorKeyEngine
+        except ImportError:
+            import subprocess, sys
+            logger.info("CorridorKeyModule not found — installing …")
+            pkg_dir = os.path.dirname(os.path.dirname(__file__))
+            subprocess.check_call([sys.executable, "-m", "pip", "install",
+                                   "--no-deps", "corridorkey @ git+https://github.com/nikopueringer/CorridorKey.git"])
+            subprocess.check_call([sys.executable, "-m", "pip", "install",
+                                   "-r", os.path.join(pkg_dir, "requirements.txt")])
+            from CorridorKeyModule import CorridorKeyEngine
 
         checkpoint_path = _find_checkpoint()
 
